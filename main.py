@@ -11,12 +11,12 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
-    updatables = pygame.sprite.Group()
-    drawables = pygame.sprite.Group()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
-    Player.containers = (updatables, drawables)
-    Asteroid.containers = (updatables, drawables, asteroids)
-    AsteroidField.containers = (updatables)
+    Player.containers = (updatable, drawable)
+    Asteroid.containers = (updatable, drawable, asteroids)
+    AsteroidField.containers = (updatable)
     player = Player((SCREEN_WIDTH / 2),(SCREEN_HEIGHT / 2))
     asteroid_field = AsteroidField()
     game_clock = pygame.time.Clock()
@@ -27,9 +27,9 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        updatables.update(dt)
-        for drawable in drawables:
-            drawable.draw(screen) 
+        updatable.update(dt)
+        for drawables in drawable:
+            drawables.draw(screen) 
         pygame.display.flip()
         dt = game_clock.tick(60) / 1000
 
